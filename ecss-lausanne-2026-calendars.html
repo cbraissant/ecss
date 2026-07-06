@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECSS Lausanne 2026 Scientific Programme Calendars</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #5b6770;
+      --line: #d8dee4;
+      --paper: #ffffff;
+      --wash: #f5f7f9;
+      --head: #22313b;
+      --main-bg: #e8eef4;
+      --ap-bg: #f9d7da;
+      --ap-line: #b8323b;
+      --bm-bg: #d9e8f8;
+      --bm-line: #2f68b0;
+      --mh-bg: #d9efdf;
+      --mh-line: #2f8f62;
+      --pn-bg: #f7e4c6;
+      --pn-line: #c77919;
+      --sh-bg: #e8ddf1;
+      --sh-line: #8460a8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--wash); line-height: 1.4; }
+    header { padding: 28px 24px 18px; background: var(--paper); border-bottom: 1px solid var(--line); }
+    main { padding: 24px; max-width: 1600px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    h2 { margin: 30px 0 14px; font-size: 22px; }
+    .note { margin: 0; color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+    .legend span { padding: 5px 8px; font-size: 13px; border-radius: 4px; border: 1px solid transparent; }
+    .ap { background: var(--ap-bg); border-color: var(--ap-line); }
+    .bm { background: var(--bm-bg); border-color: var(--bm-line); }
+    .mh { background: var(--mh-bg); border-color: var(--mh-line); }
+    .pn { background: var(--pn-bg); border-color: var(--pn-line); }
+    .sh { background: var(--sh-bg); border-color: var(--sh-line); }
+    .grid-day, .day { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-bottom: 16px; }
+    .grid-day h3, .day h3 { margin: 0; padding: 10px 12px; font-size: 16px; background: var(--head); color: white; }
+    .table-wrap { overflow-x: auto; }
+    .schedule-grid { width: 100%; min-width: 980px; border-collapse: collapse; table-layout: fixed; }
+    .schedule-grid th, .schedule-grid td { border-top: 1px solid var(--line); border-right: 1px solid var(--line); padding: 8px; vertical-align: top; }
+    .schedule-grid thead th { position: sticky; top: 0; background: #eef1f4; z-index: 1; font-size: 12px; }
+    .schedule-grid th:first-child { width: 118px; background: #f8fafb; font-size: 12px; color: var(--muted); text-align: left; }
+    .schedule-card { background: var(--main-bg); border: 1px solid #c8d3df; border-radius: 4px; padding: 8px; min-height: 76px; }
+    .schedule-card + .schedule-card { margin-top: 6px; }
+    .schedule-card p { margin: 0 0 5px; color: var(--muted); font-size: 12px; }
+    .schedule-card h4 { margin: 0; font-size: 13px; line-height: 1.3; }
+    .schedule-card a, .event h4 a { color: inherit; text-decoration: none; }
+    .schedule-card a:hover, .event h4 a:hover { text-decoration: underline; }
+    .calendar { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+    .day { margin-bottom: 0; }
+    .event { padding: 10px 12px 11px; border-top: 1px solid var(--line); border-left: 6px solid transparent; }
+    .event h4 { margin: 6px 0 8px; font-size: 14px; line-height: 1.32; }
+    .event-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; color: var(--muted); font-size: 12px; }
+    .event-meta span { padding: 2px 6px; background: rgba(255,255,255,.65); border-radius: 3px; }
+    .event-tag { margin: 0; color: var(--muted); font-size: 12px; }
+    .topic-ap { background: var(--ap-bg); border-left-color: var(--ap-line); }
+    .topic-bm { background: var(--bm-bg); border-left-color: var(--bm-line); }
+    .topic-mh { background: var(--mh-bg); border-left-color: var(--mh-line); }
+    .topic-pn { background: var(--pn-bg); border-left-color: var(--pn-line); }
+    .topic-sh { background: var(--sh-bg); border-left-color: var(--sh-line); }
+    .builder { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 22px; overflow: hidden; }
+    .builder-head { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px; border-bottom: 1px solid var(--line); }
+    .builder h2 { margin: 0; }
+    .builder-count { margin: 0; color: var(--muted); }
+    .builder-message { margin: -4px 12px 10px; color: var(--muted); font-size: 13px; }
+    .builder-actions { display: flex; gap: 8px; }
+    button { border: 1px solid var(--head); background: var(--head); color: white; border-radius: 4px; padding: 7px 10px; font: inherit; cursor: pointer; }
+    button.secondary { background: white; color: var(--head); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .selected-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; padding: 12px; }
+    .selected-item { border: 1px solid var(--line); border-left: 5px solid var(--head); border-radius: 4px; padding: 8px; background: #f8fafb; }
+    .selected-item p { margin: 0 0 4px; color: var(--muted); font-size: 12px; }
+    .selected-item a { color: inherit; font-weight: 700; text-decoration: none; }
+    .selected-item a:hover { text-decoration: underline; }
+    .empty { grid-column: 1 / -1; margin: 0; color: var(--muted); }
+    .pick { position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; accent-color: var(--head); }
+    .pick:disabled { cursor: not-allowed; }
+    .schedule-card, .event { position: relative; }
+    .schedule-card h4, .event h4 { padding-right: 22px; }
+    .selected { outline: 2px solid var(--head); outline-offset: -2px; }
+    .blocked { opacity: .48; }
+    @media print { body { background: white; } header { padding: 0 0 12px; } main { padding: 0; max-width: none; } .grid-day, .day { break-inside: avoid; } .table-wrap { overflow: visible; } .schedule-grid { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ECSS Lausanne 2026 Scientific Programme Calendars</h1>
+    <p class="note">All times are CEST. Source: https://sport-science.org/lausanne-2026/programme/scientific/</p>
+  </header>
+  <main>
+    <section class="builder" id="builder">
+      <div class="builder-head">
+        <h2>My Calendar</h2>
+        <p class="builder-count"><span id="selected-count">0</span> selected</p>
+        <div class="builder-actions">
+          <button class="secondary" id="clear-selected" type="button" disabled>Clear</button>
+        </div>
+      </div>
+      <p class="builder-message" id="selection-message">Selections are saved in this browser.</p>
+      <div class="selected-list" id="selected-list">
+        <p class="empty">No events selected.</p>
+      </div>
+    </section>
+
+    <h2>Plenary Sessions, Invited Symposia and Exchange Symposia</h2>
+<section class="grid-day"><h3>Tuesday, 7 July 2026</h3><div class="table-wrap"><table class="schedule-grid">
+<thead><tr><th>Time</th><th>Auditorium A (STCC)</th><th>Auditorium C (STCC)</th><th>SG1138 (EPFL)</th></tr></thead><tbody>
+<tr><th>12:00 - 13:15</th>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-AP01" target="_blank" rel="noopener">[IS-AP01] INTEGRATING HUMAN PERFORMANCE SYSTEMS: FROM CONCEPT TO APPLICATION</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH01" target="_blank" rel="noopener">[IS-MH01] EVIDENCE-BASED PARADIGM SHIFT IN THE USE OF PHYSICAL ACTIVITY DURING PREGNANCY AND POSTPARTUM FOR PROMOTING HEALTH OF TWO GENERATIONS</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-SH01" target="_blank" rel="noopener">[IS-SH01] DELVING INTO THE SUBJECTIVE PERSPECTIVE OF PHYSICAL EXERCISE AND COGNITION FROM AN INDIVIDUAL APPROACH</a></h4>
+</div></td>
+</tr>
+<tr><th>13:30 - 14:45</th>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-PN02" target="_blank" rel="noopener">[IS-PN02] CONTEMPORARY ISSUES IN FUELLING, UNDER-FUELLING AND RE-FUELLING MALE AND FEMALE ATHLETES: REVISITING CARBOHYDRATE GUIDELINES FOR ATHLETES</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH03" target="_blank" rel="noopener">[IS-MH03] TIMING MATTERS: LEVERAGING CHRONOBIOLOGY TO IMPROVE HEALTH ACROSS THE LIFESPAN</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Exchange Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH07" target="_blank" rel="noopener">[IS-MH07] CSSS-ECSS EXCHANGE SYMPOSIUM: STRENGTHENING PHYSICAL ACTIVITY FOR BETTER YOUTH HEALTH: INSIGHTS FROM CHINA AND EUROPE</a></h4>
+</div></td>
+</tr>
+</tbody></table></div></section>
+<section class="grid-day"><h3>Wednesday, 8 July 2026</h3><div class="table-wrap"><table class="schedule-grid">
+<thead><tr><th>Time</th><th>3BC (STCC)</th><th>Auditorium A (STCC)</th><th>Auditorium B (STCC)</th><th>Auditorium C (STCC)</th><th>SG1138 (EPFL)</th></tr></thead><tbody>
+<tr><th>08:00 - 09:15</th>
+<td></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-AP02" target="_blank" rel="noopener">[IS-AP02] CLOCKWORK ATHLETES: SLEEP, CIRCADIAN RHYTHMS, AND PERFORMANCE OPTIMISATION</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH04" target="_blank" rel="noopener">[IS-MH04] CENTRAL NEUROMUSCULAR DYSFUNCTION: RETHINKING THE PATH TO REHABILITATION</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-PN05" target="_blank" rel="noopener">[IS-PN05] VLAMAX TESTS AS LACTATE-BASED TESTS OF GLYCOLYTIC POWER? MECHANISTIC AND PRACTICAL CONSIDERATIONS</a></h4>
+</div></td>
+<td></td>
+</tr>
+<tr><th>09:30 - 10:45</th>
+<td></td>
+<td></td>
+<td></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-PN03" target="_blank" rel="noopener">[IS-PN03] NEW FRONTIERS IN EXOGENOUS KETONE SUPPLEMENT RESEARCH: IMPLICATIONS FOR PERFORMANCE, RECOVERY, AND HEALTH ACROSS THE LIFESPAN</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-SH02" target="_blank" rel="noopener">[IS-SH02] A BIOPSYCHOSOCIAL ROADMAP FOR YOUNG FEMALE ATHLETE HEALTH AND ATHLETIC DEVELOPMENT</a></h4>
+</div></td>
+</tr>
+<tr><th>11:00 - 12:15</th>
+<td></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-AP03" target="_blank" rel="noopener">[IS-AP03] OPTIMISING PERFORMANCE IN FEMALE ATHLETES THROUGH IMPROVED UNDERSTANDING OF NATURAL AND SYNTHETIC FEMALE SEX HORMONE PROFILES AND ASSOCIATED SYMPTOMOLOGY</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Exchange Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH05" target="_blank" rel="noopener">[IS-MH05] JSPFSM-ECSS EXCHANGE SYMPOSIUM: CHILDREN’S PHYSICAL FITNESS IN A CHANGING WORLD: TRACKING TRENDS IN THE ERA OF INACTIVITY AND CLIMATE CHANGE</a></h4>
+</div></td>
+<td></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH02" target="_blank" rel="noopener">[IS-MH02] MAGNETIC RESONANCE IN MOTION: UNDERSTANDING HOW BRAIN, SKELETAL MUSCLE, AND HEART RESPOND TO EXERCISE</a></h4>
+</div></td>
+</tr>
+<tr><th>13:30 - 14:45</th>
+<td></td>
+<td><div class="schedule-card">
+  <p>Plenary Sessions</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=PS-PL01" target="_blank" rel="noopener">[PS-PL01] RESPONDING TO THE PHYSICAL INACTIVITY PANDEMIC: “JUST DO IT” OR “DO IT RIGHT”?</a></h4>
+</div></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr><th>15:00 - 16:15</th>
+<td></td>
+<td></td>
+<td></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-PN04" target="_blank" rel="noopener">[IS-PN04] FACT OR FICTION: SEX DIFFERENCES IN METABOLIC RESPONSES TO EXERCISE</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-BM01" target="_blank" rel="noopener">[IS-BM01] MUSCLE-TENDON INTERACTIONS: PERFORMANCE AND INJURY</a></h4>
+</div></td>
+</tr>
+<tr><th>16:45 - 18:00</th>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-SH04" target="_blank" rel="noopener">[IS-SH04] FEPSAC-ECSS INVITED SYMPOSIUM: DESIGNING SPORT ENVIRONMENTS FOR WELLBEING AND GROWTH</a></h4>
+</div></td>
+<td></td>
+<td></td>
+<td><div class="schedule-card">
+  <p>Exchange Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH12" target="_blank" rel="noopener">[IS-MH12] ACSM-ECSS EXCHANGE SYMPOSIUM: GOING TO ALTITUDE WITHOUT GOING TO THE HOSPITAL</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH10" target="_blank" rel="noopener">[IS-MH10] MUSCLE FIBER PHENOTYPE AS A UNIFYING FRAMEWORK FOR UNDERSTANDING SPORTS PERFORMANCE, HEALTH, AND DISEASE</a></h4>
+</div></td>
+</tr>
+</tbody></table></div></section>
+<section class="grid-day"><h3>Thursday, 9 July 2026</h3><div class="table-wrap"><table class="schedule-grid">
+<thead><tr><th>Time</th><th>1ABC (STCC)</th><th>Auditorium A (STCC)</th><th>Auditorium B (STCC)</th><th>Auditorium C (STCC)</th><th>SG1138 (EPFL)</th></tr></thead><tbody>
+<tr><th>08:30 - 09:45</th>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-SH03" target="_blank" rel="noopener">[IS-SH03] REDISCOVERING CREATIVITY IN SPORT: ENHANCING LEARNING, PERFORMANCE AND WELL-BEING THROUGH CREATIVE MOVEMENT</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-AP05" target="_blank" rel="noopener">[IS-AP05] AI AND MATHEMATICAL MODELS APPLIED TO SPORT FROM RESEARCH TO REAL-WORLD APPLICATIONS</a></h4>
+</div></td>
+<td></td>
+<td></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-PN01" target="_blank" rel="noopener">[IS-PN01] NEW FRONTIERS IN MULTI-OMIC RESPONSES TO EXERCISE ACROSS THE LIFESPAN</a></h4>
+</div></td>
+</tr>
+<tr><th>10:00 - 11:15</th>
+<td></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-AP04" target="_blank" rel="noopener">[IS-AP04] FROM EXPOSURE TO DOSE: A COHESIVE FRAMEWORK FOR PERSONALISING RESISTANCE TRAINING PRESCRIPTION FROM CONCEPT TO APPLICATION</a></h4>
+</div></td>
+<td></td>
+<td></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH06" target="_blank" rel="noopener">[IS-MH06] INSPIRATORY MUSCLE TRAINING AS A FOUNDATION FOR FUNCTIONAL RESILIENCE: MECHANISMS, CLINICAL OUTCOMES, AND APPLICATIONS ACROSS THE LIFESPAN</a></h4>
+</div></td>
+</tr>
+<tr><th>11:30 - 12:45</th>
+<td></td>
+<td><div class="schedule-card">
+  <p>Plenary Sessions</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=PS-PL02" target="_blank" rel="noopener">[PS-PL02] INTERCONNECTIONS BETWEEN PLANETARY HEALTH AND SPORT - HARD FACTS, INCONVENIENT TRUTHS AND WHY IT IS TIME TO ACT NOW</a></h4>
+</div></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr><th>14:00 - 15:15</th>
+<td></td>
+<td></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH08" target="_blank" rel="noopener">[IS-MH08] BRIEF, INTERMITTENT VIGOROUS PHYSICAL ACTIVITY FOR HEALTH: CONSIDERATIONS FROM A PHYSIOLOGICAL, BEHAVIOURAL, AND APPLIED PERSPECTIVE</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-PN06" target="_blank" rel="noopener">[IS-PN06] HORMONES, HEAT, AND HUMAN PERFORMANCE: TRANSLATING MECHANISMS ACROSS MODELS</a></h4>
+</div></td>
+<td></td>
+</tr>
+<tr><th>17:00 - 18:15</th>
+<td></td>
+<td></td>
+<td></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH11" target="_blank" rel="noopener">[IS-MH11] WHEN BIOLOGY MEETS BEHAVIOUR: INTEGRATING LIFESTYLE AND PHARMACOTHERAPY IN OBESITY AND CHRONIC DISEASE MANAGEMENT</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH09" target="_blank" rel="noopener">[IS-MH09] FUTURE DIRECTIONS IN EXERCISE IMMUNOLOGY: OVERCOMING CONCEPTUAL AND METHODOLOGICAL BARRIERS TO PREVENT AND MANAGE RESPIRATORY INFECTIONS IN ATHLETES</a></h4>
+</div></td>
+</tr>
+</tbody></table></div></section>
+<section class="grid-day"><h3>Friday, 10 July 2026</h3><div class="table-wrap"><table class="schedule-grid">
+<thead><tr><th>Time</th><th>Auditorium A (STCC)</th><th>Auditorium B (STCC)</th><th>Auditorium C (STCC)</th></tr></thead><tbody>
+<tr><th>08:00 - 09:15</th>
+<td></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH13" target="_blank" rel="noopener">[IS-MH13] PAIN, PERFORMANCE AND PHYSICAL ACTIVITY: A MULTIDISCIPLINARY APPROACH</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-PN07" target="_blank" rel="noopener">[IS-PN07] APPLICATION OF THE CRITICAL POWER CONCEPT TO HIGH-INTENSITY INTERMITTENT EXERCISE IN NORMOXIA AND HYPOXIA: UPDATES ON WORK-BALANCE MODELING</a></h4>
+</div></td>
+</tr>
+<tr><th>09:30 - 10:45</th>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-AP06" target="_blank" rel="noopener">[IS-AP06] PLACEBO EFFECTS IN SPORT: PROBLEMS, PATHWAYS AND PRACTICAL APPLICATIONS</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-BM02" target="_blank" rel="noopener">[IS-BM02] RUNNING MUSCLES: INTERACTION OF MUSCLE MASS/FUNCTION WITH THE BIOMECHANICS AND PERFORMANCE OF RUNNING</a></h4>
+</div></td>
+<td></td>
+</tr>
+<tr><th>11:00 - 12:15</th>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-AP07" target="_blank" rel="noopener">[IS-AP07] THE INTERPRETABILITY ILLUSION: RETHINKING EXPLAINABLE AI IN SPORT SCIENCE</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-MH14" target="_blank" rel="noopener">[IS-MH14] EXERCISE TIME, FREQUENCY AND DOSE: RETHINKING MOVEMENT ACROSS THE LIFESPAN</a></h4>
+</div></td>
+<td><div class="schedule-card">
+  <p>Invited Symposia</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=IS-PN08" target="_blank" rel="noopener">[IS-PN08] CONSIDERATIONS FOR THE ASSESSMENT OF NEUROMUSCULAR PLASTICITY IN HEALTH AND DISEASE</a></h4>
+</div></td>
+</tr>
+<tr><th>16:45 - 18:00</th>
+<td><div class="schedule-card">
+  <p>Plenary Sessions</p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Session_Data_2024.asp?myTitleShort=PS-PL03" target="_blank" rel="noopener">[PS-PL03] UNDERSTANDING BREATHLESSNESS IN ATHLETES</a></h4>
+</div></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div></section>
+
+    <h2>Oral Presentations</h2>
+    <div class="legend"><span class="ap">AP - Applied Science</span><span class="bm">BM - Biomechanics</span><span class="mh">MH - Medecine and health</span><span class="pn">PN - Physiology and nutrition</span><span class="sh">SH - Social Science</span></div>
+    <div class="calendar">
+<section class="day"><h3>Tuesday, 7 July 2026</h3>
+<article class="event topic-pn">
+  <p class="event-meta"><span>12:00 - 13:15 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=169&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN20] FATIGUE I</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>12:00 - 13:15 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=163&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH28] SPORT MEDICINE AND ORTHOPEDICS I</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>12:00 - 13:15 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=42&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-AP01] TRAINING AND TESTING / MIXED I</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>12:00 - 13:15 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=168&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH33] HEALTH AND FITNESS / MIXED I</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>12:00 - 13:15 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=43&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-BM01] NEUROMUSCULAR PHYSIOLOGY / MOTOR CONTROL I</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>12:00 - 13:15 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=185&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH37] HEALTH AND FITNESS / CARDIOVASCULAR DISEASE I</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>12:00 - 13:15 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=174&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM25] RUNNING BIOMECHANICS II</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>12:00 - 13:15 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=189&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH38] HEALTH AND FITNESS / METABOLIC</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>12:00 - 13:15 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=40&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-MH01] AGEING I</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>12:00 - 13:15 CEST</span><span>Auditorium B (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=39&amp;myYIA=No" target="_blank" rel="noopener">[GSSI] GSSI</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>12:00 - 13:15 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=188&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP34] TRAINING AND TESTING / ULTRA ENDURANCE</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>12:00 - 13:15 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=55&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH03] ORTHOPEDICS/ACL</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=132&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM03] NEUROMUSCULAR PHYSIOLOGY / MOTOR CONTROL II</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=164&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH29] SPORT MEDICINE AND ORTHOPEDICS II</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=46&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-AP02] TRAINING AND TESTING / POWER AND STRENGTH</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=351&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-MH02] EXERCISE THERAPY I</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=45&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-BM02] BIOMECHANICS I</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=204&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP39] TRAINING AND TESTING / VISION</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=186&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP33] TRAINING AND TESTING / HIIT</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=41&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-SH01] PHYSICAL ACTIVITY PROMOTION II</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=187&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN22] HEAT II</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>Auditorium B (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=173&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP24] TRAINING AND TESTING / ELITE ATHLETES</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=170&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH34] HEALTH AND FITNESS / MIXED II</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=203&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN29] CARDIOVASCULAR PHYSIOLOGY I</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+</section>
+<section class="day"><h3>Wednesday, 8 July 2026</h3>
+<article class="event topic-ap">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=184&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP32] TRAINING AND TESTING / CYCLING I</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=104&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH04] SPORT MANAGEMENT / ORGANISATION LEADERSHIP</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=51&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-PN01] FEMALE PHYSIOLOGY I</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=49&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-AP03] TRAINING AND TESTING / TEAM SPORTS I</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=133&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM04] BIOMECHANICS II</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=175&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH35] SPORT MEDICINE / INJURY PREVENTION</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=89&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN05] NUTRITION / HYDRATION</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=47&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-SH02] PSYCHOLOGY / MIXED I</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=148&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM19] MOTOR LEARNING AND MOTOR CONTROL</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=111&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH11] PHYSICAL ACTIVITY PROMOTION / CHILDREN AND YOUNG PEOPLE</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=172&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP23] TRAINING AND TESTING / SPECIAL POPULATIONS</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>SG1138 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=178&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP26] TRAINING AND TESTING / STRENGTH</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=191&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP35] TRAINING AND TESTING / WINTER SPORTS</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=105&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH05] PSYCHOLOGY / SOCIOLOGY</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=149&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM20] NEUROMUSCULAR PHYSIOLOGY / MOTOR LEARNING</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=192&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH39] HEALTH AND FITNESS / MIXED III</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=134&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM05] BIOMECHANICS III</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=176&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH36] SPORT MEDICINE AND ORTHOPEDICS V</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=181&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP29] TRAINING AND TESTING / TEST DEVELOPMENT AND VALIDITY/RELIABILITY</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=79&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH13] RESPIRATORY DISEASE</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=50&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-AP04] TRAINING AND TESTING / ENDURANCE</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>Auditorium A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=190&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN23] METABOLISM I</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>Auditorium B (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=179&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP27] TRAINING AND TESTING / WARMUP RECOVERY</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=63&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP05] COACHING IN TEAM SPORTS</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=59&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH07] ADOLESCENTS/CHILDREN I</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=135&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM06] BIOMECHANICS / JUMPING AND SQUATTING I</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=165&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH30] SPORT MEDICINE AND ORTHOPEDICS III</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=147&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM18] CLINICAL BIOMECHANICS</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=67&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP09] STATISTICS AND ANALYSES / PERFORMANCE</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=52&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-PN02] NUTRITION</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=197&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN25] HYPOXIA II</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=112&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH12] PHYSICAL ACTIVITY PROMOTION / OUTDOOR SPACES</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=48&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-SH03] PSYCHOLOGY / MIXED II</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=177&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP25] TRAINING AND TESTING / FOOTBALL I</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>Auditorium C (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=171&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN21] FATIGUE II</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=80&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH14] SARCOPENIA</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=194&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH41] HEALTH AND FITNESS / CARDIOVASCULAR DISEASE II</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>15:00 - 16:15 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=180&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP28] TRAINING AND TESTING / STRENGTH AND FATIGUE</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>15:00 - 16:15 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=126&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH26] MENTAL HEALTH</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>15:00 - 16:15 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=53&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-PN03] HYPOXIA I</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>15:00 - 16:15 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=113&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH13] PHYSICAL ACTIVITY PROMOTION III</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>15:00 - 16:15 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=150&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM21] DETERMINANTS OF FORCE PRODUCTION</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>15:00 - 16:15 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=193&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH40] SPORT MEDICINE</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>15:00 - 16:15 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=64&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP06] COACHING IN ELITE ATHLETES I</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>15:00 - 16:15 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=78&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH12] NEUROLOGICAL DISEASES</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>15:00 - 16:15 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=146&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM17] RUNNING BIOMECHANICS I</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>15:00 - 16:15 CEST</span><span>Auditorium A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=200&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN26] MOLECULAR BIOLOGY I</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>15:00 - 16:15 CEST</span><span>Auditorium B (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=195&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP36] TRAINING AND TESTING / SLEEP</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>15:00 - 16:15 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=56&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH04] AGEING II</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>15:00 - 16:15 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=60&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH08] ADOLESCENTS/CHILDREN II</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>16:45 - 18:00 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=199&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP38] TRAINING AND TESTING / TEAM SPORTS II</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>16:45 - 18:00 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=196&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN24] METABOLISM II</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>16:45 - 18:00 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=54&amp;myYIA=Yes" target="_blank" rel="noopener">[OP-PN04] FATIGUE AND RECOVERY</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>16:45 - 18:00 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=77&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH11] PHYSICAL ACTIVITY PROMOTION I</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>16:45 - 18:00 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=202&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN28] RESPIRATORY/PULMONARY PHYSIOLOGY</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>16:45 - 18:00 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=65&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP07] COACHING IN ELITE ATHLETES II</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>16:45 - 18:00 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=127&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH27] PSYCHOBIOLOGY I</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>16:45 - 18:00 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=151&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM22] MOTOR CONTROL</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>16:45 - 18:00 CEST</span><span>Auditorium B (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=198&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP37] TRAINING AND TESTING / RESISTANCE TRAINING</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>16:45 - 18:00 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=57&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH05] AGEING III</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>16:45 - 18:00 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=86&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH20] DISABILITIES</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+</section>
+<section class="day"><h3>Thursday, 9 July 2026</h3>
+<article class="event topic-mh">
+  <p class="event-meta"><span>08:30 - 09:45 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=161&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH26] HEALTH AND FITNESS / EPIDEMIOLOGY</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>08:30 - 09:45 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=152&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM23] MODULATION OF CORTICO-SPINAL EXCITABILITY</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>08:30 - 09:45 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=66&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP08] STATISTICS AND ANALYSES / TEAM SPORTS I</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>08:30 - 09:45 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=207&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN31] HYPOXIA III</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>08:30 - 09:45 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=162&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH27] HEALTH AND FITNESS / LIFESTYLE</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>08:30 - 09:45 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=118&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH18] COGNITION AND PSYCHOBIOLOGY</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>08:30 - 09:45 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=87&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH21] PHYSIOTHERAPY I</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>08:30 - 09:45 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=145&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM16] SPORTS BIOMECHANICS</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>08:30 - 09:45 CEST</span><span>Auditorium B (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=206&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP40] TRAINING AND TESTING / CYCLING II</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>08:30 - 09:45 CEST</span><span>Auditorium C (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=205&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN30] FEMALE PHYSIOLOGY II</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>08:30 - 09:45 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=58&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH06] AGEING IV</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>08:30 - 09:45 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=85&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH19] MENTAL DISABILITIES</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>10:00 - 11:15 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=208&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP41] TRAINING AND TESTING / FOOTBALL II</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>10:00 - 11:15 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=106&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH06] SPORT MANAGEMENT / MIXED</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>10:00 - 11:15 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=138&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM09] BIOMECHANICS / MUSCLE SYNERGIES AND STRETCHING</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>10:00 - 11:15 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=68&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP10] STATISTICS AND ANALYSES / MIXED</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>10:00 - 11:15 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=182&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP30] TRAINING AND TESTING / RELATIVE AGE / YOUTH</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>10:00 - 11:15 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=119&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH19] PHYSICAL EDUCATION / PEDAGOGICS I</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>10:00 - 11:15 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=69&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP11] SPORT TECHNOLOGY / THERMOREGULATION (INCL. ESSA-ECSS EXCHANGE)</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>10:00 - 11:15 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=88&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH22] PHYSIOTHERAPY II</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>10:00 - 11:15 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=137&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM08] BIOMECHANICS / IMU IMPLEMENTATION</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>10:00 - 11:15 CEST</span><span>Auditorium B (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=97&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN13] HEAT I</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>10:00 - 11:15 CEST</span><span>Auditorium C (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=209&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN32] FEMALE PHYSIOLOGY III</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>10:00 - 11:15 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=61&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH09] AGEING V</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>10:00 - 11:15 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=128&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH28] PSYCHOBIOLOGY II</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>14:00 - 15:15 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=183&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP31] TRAINING AND TESTING / PACING, TAPERING AND PERIODISATION</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>14:00 - 15:15 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=107&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH07] SOCIOLOGY I</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>14:00 - 15:15 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=98&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN14] SUPPLEMENTS</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>14:00 - 15:15 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=116&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH16] PSYCHOLOGY / MIXED III</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>14:00 - 15:15 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=219&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN38] MOLECULAR BIOLOGY II</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>14:00 - 15:15 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=120&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH20] PHYSICAL EDUCATION / PEDAGOGICS / CHILDREN I</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>14:00 - 15:15 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=70&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP12] SPORT TECHNOLOGY / HRV</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>14:00 - 15:15 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=166&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH31] SPORT MEDICINE AND ORTHOPEDICS IV</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>14:00 - 15:15 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=139&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM10] BIOMECHANICS / MTU AND PERFORMANCE</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>14:00 - 15:15 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=81&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH15] PHYSICAL ACTIVITY / INACTIVITY I</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>14:00 - 15:15 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=167&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH32] HEALTH AND FITNESS / AGEING</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>14:00 - 15:15 CEST</span><span>SG1138 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=221&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH44] PHYSICAL ACTIVITY IN WOMEN</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>17:00 - 18:15 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=212&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH42] DIABETES</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>17:00 - 18:15 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=121&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH21] PHYSICAL EDUCATION / PEDAGOGICS / CHILDREN II</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>17:00 - 18:15 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=144&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM15] BIOMECHANICS AND POSTURAL CONTROL</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>17:00 - 18:15 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=83&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH17] PHYSICAL ACTIVITY / INACTIVITY II</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>17:00 - 18:15 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=153&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM24] RUNNING INJURIES</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>17:00 - 18:15 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=125&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH25] PSYCHOLOGICAL WELL-BEING</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>17:00 - 18:15 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=99&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN15] FAT/CARBOHYDRATE AND ENERGY METABOLISM</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>17:00 - 18:15 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=117&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH17] PSYCHOLOGY / MIXED IV</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>17:00 - 18:15 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=140&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM11] BIOMECHANICS / MORPHOLOGICAL AND MECHANICAL PROPERTIES OF THE MTU</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>17:00 - 18:15 CEST</span><span>Auditorium B (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=211&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN34] HORMONAL BIOLOGY I</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>17:00 - 18:15 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=82&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH16] SEDENTARY BEHAVIOUR</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>17:00 - 18:15 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=84&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH18] WEIGHT LOSS</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+</section>
+<section class="day"><h3>Friday, 10 July 2026</h3>
+<article class="event topic-ap">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=155&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP20] TRAINING AND TESTING / MIXED II</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=108&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH08] SOCIOLOGY II</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=100&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN16] BIOTICS/MICROBIOME</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=71&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP13] SPORT TECHNOLOGY / MIXED I</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=143&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM14] NEUROMUSCULAR FATIGUE</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=131&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH31] PSYCHOLOGY / COGNITION</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=90&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN06] AMINO ACIDS AND PROTEINS</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=158&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH23] EXERCISE THERAPY II</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=141&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM12] BIOMECHANICS / GAIT</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>Auditorium A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=213&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP42] TRAINING AND TESTING / LOAD CHARACTERISTICS</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=62&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH10] AGEING VI</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=124&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH24] MENTAL HEALTH AND WELL-BEING</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>08:00 - 09:15 CEST</span><span>SG1138 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=157&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP22] TRAINING AND TESTING / NEUROMUSCULAR ASPECTS IN RUNNING</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=103&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN18] ENDURANCE PHYSIOLOGY I</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=114&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH14] PHILOSOPHY AND ETHICS</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=142&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM13] NEUROMUSCULAR PHYSIOLOGY / AGEING</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=72&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP14] SPORT TECHNOLOGY / MIXED II</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=154&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP19] TRAINING AND TESTING / FATIGUE</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=123&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH23] PHYSICAL EDUCATION / PEDAGOGICS III</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=96&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN12] PHYSIOLOGY / MIXED</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=159&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH24] HEALTH AND FITNESS / CANCER I</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=223&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH46] ADOLESCENTS/CHILDREN IV</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>Auditorium C (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=222&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH45] EXERCISE THERAPY III</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=91&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN07] NUTRITION / MIXED</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=76&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP18] STATISTICS AND ANALYSES / FOOTBALL</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>09:30 - 10:45 CEST</span><span>SG1138 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=136&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM07] BIOMECHANICS / JUMPING AND SQUATTING II</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=102&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN19] ENDURANCE PHYSIOLOGY II</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=122&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH22] PHYSICAL EDUCATION / PEDAGOGICS II</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=101&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN17] REDS / ENERGY AVAILABILITY</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=73&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP15] SPORT TECHNOLOGY / RACKET SPORTS</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=225&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH47] HEALTH AND FITNESS / MIXED IV</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=129&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH29] PSYCHOLOGY / GENDER IDENTITY</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=95&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN11] ENVIRONMENTAL STRESS</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=109&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH09] TALENT AND DEVELOPMENT</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=156&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP21] TRAINING AND TESTING / MIXED III</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=92&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN08] NUTRITION / ERGOGENIC AIDS</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=115&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH15] PSYCHOLOGY OF TEAM SPORTS</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>11:00 - 12:15 CEST</span><span>SG1138 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=224&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN40] METABOLOMICS</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>1ABC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=226&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH48] HEALTH AND FITNESS / CARDIOVASCULAR DISEASE III</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>2A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=110&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH10] MENTORING/COACHING</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>2BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=94&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN10] TIME RESTRICTED EATING / INTERMITTENT FASTING</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>3A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=74&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP16] ADVANCED TECHNOLOGY IN RUNNING</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>3BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=214&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP43] TRAINING AND TESTING / TEAM SPORTS III</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-sh">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>4A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=130&amp;myYIA=No" target="_blank" rel="noopener">[OP-SH30] PSYCHOLOGY / STRESS AND ANXIETY</a></h4>
+  <p class="event-tag">SH - Social Science · Psychology, Social Sciences &amp; Humanities</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>4BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=218&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN37] CARDIOVASCULAR PHYSIOLOGY II</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>5A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=160&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH25] HEALTH AND FITNESS / CANCER II</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>5BC (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=93&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN09] CARBOHYDRATES</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>Auditorium A (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=215&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN35] HYPOXIA IV</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-pn">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>Auditorium C (STCC)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=216&amp;myYIA=No" target="_blank" rel="noopener">[OP-PN36] HORMONAL BIOLOGY II</a></h4>
+  <p class="event-tag">PN - Physiology and nutrition · Physiology &amp; Nutrition</p>
+</article>
+<article class="event topic-mh">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>SG0211 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=217&amp;myYIA=No" target="_blank" rel="noopener">[OP-MH43] ADOLESCENTS/CHILDREN III</a></h4>
+  <p class="event-tag">MH - Medecine and health · Sports and Exercise Medicine and Health</p>
+</article>
+<article class="event topic-ap">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>SG0213 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=75&amp;myYIA=No" target="_blank" rel="noopener">[OP-AP17] STATISTICS AND ANALYSES / TEAM SPORTS II</a></h4>
+  <p class="event-tag">AP - Applied Science · Applied Sports Sciences</p>
+</article>
+<article class="event topic-bm">
+  <p class="event-meta"><span>13:30 - 14:45 CEST</span><span>SG1138 (EPFL)</span></p>
+  <h4><a href="https://www.ecss2006.com/ASP/CONGRESS/TOOLS/Scientific_Programme/Sessions_Detailled.asp?myArtID=3&amp;mySessionID=228&amp;myYIA=No" target="_blank" rel="noopener">[OP-BM26] NEUROMUSCULAR PHYSIOLOGY</a></h4>
+  <p class="event-tag">BM - Biomechanics · Biomechanics &amp; Motor control</p>
+</article>
+</section>
+    </div>
+  </main>
+  <script>
+    const monthNumber = { January: "01", February: "02", March: "03", April: "04", May: "05", June: "06", July: "07", August: "08", September: "09", October: "10", November: "11", December: "12" };
+    const selected = loadSelected();
+
+    function loadSelected() {
+      try {
+        return new Map(JSON.parse(localStorage.getItem("ecssSelectedEvents") || "[]"));
+      } catch {
+        return new Map();
+      }
+    }
+
+    function saveSelected() {
+      try {
+        localStorage.setItem("ecssSelectedEvents", JSON.stringify([...selected.entries()]));
+      } catch {}
+    }
+
+    function dateStamp(day) {
+      const [, d, month, y] = day.match(/,\s+(\d+)\s+(\w+)\s+(\d{4})/) || [];
+      return y + monthNumber[month] + String(d).padStart(2, "0");
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    }
+
+    function escapeIcs(text) {
+      return text.replaceAll("\\", "\\\\").replaceAll("\n", "\\n").replaceAll(";", "\\;").replaceAll(",", "\\,");
+    }
+
+    function getEventData(card) {
+      const link = card.querySelector("h4 a");
+      if (card.classList.contains("schedule-card")) {
+        const cell = card.closest("td");
+        const row = card.closest("tr");
+        const headers = [...card.closest("table").querySelectorAll("thead th")];
+        return {
+          id: link.href,
+          title: link.textContent.trim(),
+          url: link.href,
+          kind: card.querySelector("p").textContent.trim(),
+          day: card.closest(".grid-day").querySelector("h3").textContent.trim(),
+          time: row.querySelector("th").textContent.trim(),
+          room: headers[cell.cellIndex].textContent.trim(),
+        };
+      }
+      const meta = card.querySelectorAll(".event-meta span");
+      return {
+        id: link.href,
+        title: link.textContent.trim(),
+        url: link.href,
+        kind: card.querySelector(".event-tag").textContent.trim(),
+        day: card.closest(".day").querySelector("h3").textContent.trim(),
+        time: meta[0].textContent.replace(" CEST", "").trim(),
+        room: meta[1].textContent.trim(),
+      };
+    }
+
+    function renderSelected() {
+      const list = document.getElementById("selected-list");
+      const events = [...selected.values()].sort((a, b) => (dateStamp(a.day) + a.time + a.room).localeCompare(dateStamp(b.day) + b.time + b.room));
+      document.getElementById("selected-count").textContent = events.length;
+      document.getElementById("download-ics").disabled = events.length === 0;
+      document.getElementById("clear-selected").disabled = events.length === 0;
+      list.innerHTML = events.length ? events.map(event => `
+        <article class="selected-item">
+          <p>${escapeHtml(event.day)} · ${escapeHtml(event.time)} CEST · ${escapeHtml(event.room)}</p>
+          <a href="${escapeHtml(event.url)}" target="_blank" rel="noopener">${escapeHtml(event.title)}</a>
+          <p>${escapeHtml(event.kind)}</p>
+        </article>
+      `).join("") : '<p class="empty">No events selected.</p>';
+      saveSelected();
+    }
+
+    function addPicker(card) {
+      const event = getEventData(card);
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.className = "pick";
+      input.checked = selected.has(event.id);
+      input.setAttribute("aria-label", "Select " + event.title);
+      card.classList.toggle("selected", input.checked);
+      input.addEventListener("change", () => {
+        input.checked ? selected.set(event.id, event) : selected.delete(event.id);
+        card.classList.toggle("selected", input.checked);
+        renderSelected();
+      });
+      card.prepend(input);
+    }
+
+    function downloadIcs() {
+      const now = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//ECSS Lausanne 2026//My Calendar//EN",
+        "CALSCALE:GREGORIAN",
+        "X-WR-CALNAME:ECSS Lausanne 2026 - My Calendar",
+        "X-WR-TIMEZONE:Europe/Zurich",
+      ];
+      for (const event of selected.values()) {
+        const [start, end] = event.time.split(" - ");
+        const day = dateStamp(event.day);
+        lines.push(
+          "BEGIN:VEVENT",
+          "UID:" + event.id.replace(/\W+/g, "-") + "@ecss-lausanne-2026",
+          "DTSTAMP:" + now,
+          "DTSTART;TZID=Europe/Zurich:" + day + "T" + start.replace(":", "") + "00",
+          "DTEND;TZID=Europe/Zurich:" + day + "T" + end.replace(":", "") + "00",
+          "SUMMARY:" + escapeIcs(event.title),
+          "LOCATION:" + escapeIcs(event.room),
+          "DESCRIPTION:" + escapeIcs(event.kind),
+          "URL:" + event.url,
+          "END:VEVENT"
+        );
+      }
+      lines.push("END:VCALENDAR");
+      const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ecss-lausanne-2026-my-calendar.ics";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.querySelectorAll(".schedule-card, article.event").forEach(addPicker);
+    document.getElementById("download-ics").addEventListener("click", downloadIcs);
+    document.getElementById("clear-selected").addEventListener("click", () => {
+      selected.clear();
+      document.querySelectorAll(".pick").forEach(input => input.checked = false);
+      document.querySelectorAll(".selected").forEach(card => card.classList.remove("selected"));
+      renderSelected();
+    });
+    renderSelected();
+  </script>
+</body>
+</html>
